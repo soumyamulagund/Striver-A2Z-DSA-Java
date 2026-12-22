@@ -1,0 +1,124 @@
+📝 Print Repeating Elements in a Sorted Array
+
+
+1. Approach
+Since the array is sorted, duplicates are adjacent.
+Use a for loop to compare array[i] with array[i+1].
+If both are equal, print the element once.
+Use a while loop to skip the remaining occurrences of that element.
+Use a boolean isFound to track duplicates.
+If no duplicates exist, print -1.
+
+
+
+2. Important Logic
+
+Check duplicates:
+
+if(array[i] == array[i+1])
+
+
+Skip repeated elements:
+
+while(i+1 < array.length && array[i] == array[i+1])
+{
+    i++;
+}
+
+
+This prevents printing the same duplicate multiple times.
+
+Handle no duplicates:
+
+if(!isFound)
+{
+    System.out.print(-1);
+}
+
+3. Bugs I Faced and Fixed
+
+Bug 1: Reading only N-1 elements
+
+i < array.length-1 // Wrong for input
+
+
+✅ Fixed:
+
+i < array.length
+
+
+Bug 2: ArrayIndexOutOfBoundsException
+
+Initially, I accessed array[i+1] without checking the array boundary.
+
+✅ Fixed:
+
+while(i+1 < array.length && array[i] == array[i+1])
+
+
+Bug 3: Printing duplicates multiple times
+
+Example:
+
+Input:  1 2 3 3 3 4 4 5
+Wrong:  3 3 4
+Correct: 3 4
+
+
+✅ Fixed using a while loop to skip repeated occurrences.
+
+4. Full Java Code
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        int N = scanner.nextInt();
+        int[] array = new int[N];
+
+        boolean isFound = false;
+
+        for(int i = 0; i < array.length; i++) {
+            array[i] = scanner.nextInt();
+        }
+
+        for(int i = 0; i < array.length-1; i++) {
+
+            if(array[i] == array[i+1]) {
+
+                System.out.print(array[i] + " ");
+                isFound = true;
+
+                while(i+1 < array.length &&
+                      array[i] == array[i+1]) {
+                    i++;
+                }
+            }
+        }
+
+        if(!isFound) {
+            System.out.print(-1);
+        }
+    }
+}
+
+5. Edge Cases
+Input array	Output
+1 2 3 4 5	-1
+1 1 2 3	1
+1 2 3 3	3
+1 1 1 1	1
+1 2 2 3 3 3	2 3
+5	-1
+6. Complexity
+Time: O(N), each element is processed at most a constant number of times.
+Space: O(1) auxiliary space, excluding the input array.
+⭐ Key Learning
+Compare adjacent elements in a sorted array.
+Use while to skip duplicates after printing once.
+Always check array bounds before accessing array[i+1].
+Use a boolean flag to handle the no-duplicates case.
+
+Main improvement: Fixed input-loop and boundary errors, and learned how to skip duplicates without using extra collections.
